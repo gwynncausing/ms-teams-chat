@@ -70,6 +70,16 @@ export default {
     }
   },
   emits: ['refresh-messages', 'reply', 'load-older'],
+  watch: {
+    isLoadingOlder(newValue, oldValue) {
+      // When loading finishes (goes from true to false), scroll to show new content
+      if (oldValue === true && newValue === false) {
+        this.$nextTick(() => {
+          this.scrollToNewContent()
+        })
+      }
+    }
+  },
   mounted() {
     this.scrollToBottom()
   },
@@ -85,6 +95,17 @@ export default {
     scrollToBottom() {
       if (this.$refs.messagesContainer) {
         this.$refs.messagesContainer.scrollTop = this.$refs.messagesContainer.scrollHeight
+      }
+    },
+    scrollToNewContent() {
+      if (this.$refs.messagesContainer) {
+        const container = this.$refs.messagesContainer
+        const containerHeight = container.clientHeight
+        
+        // Scroll down by about 1/3 of the container height to show some new content
+        // but not scroll all the way to the bottom
+        const scrollAmount = Math.min(containerHeight / 3, 300)
+        container.scrollTop += scrollAmount
       }
     },
     getChatTitle(chat) {
@@ -204,6 +225,9 @@ export default {
   display: flex;
   flex-direction: column;
   background: white;
+  height: 100%;
+  min-height: 0; /* Ensures proper flex behavior */
+  overflow: hidden; /* Prevents content from spilling out */
 }
 
 .no-chat-selected {
@@ -218,6 +242,8 @@ export default {
   flex: 1;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  min-height: 0; /* Ensures proper flex shrinking */
 }
 
 .messages-header {
@@ -281,5 +307,7 @@ export default {
   flex: 1;
   overflow-y: auto;
   padding: 1rem;
+  height: 0; /* This forces the flex item to respect flex constraints */
+  min-height: 0; /* Ensures flex item can shrink below content size */
 }
 </style>

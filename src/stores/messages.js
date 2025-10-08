@@ -93,7 +93,15 @@ export const useMessagesStore = defineStore('messages', () => {
   }
 
   const loadOlderMessages = async () => {
-    if (!nextMessageLink.value || isLoadingOlder.value || !selectedChatId.value) return
+    console.log('Store loadOlderMessages called')
+    console.log('nextMessageLink:', nextMessageLink.value)
+    console.log('isLoadingOlder:', isLoadingOlder.value)
+    console.log('selectedChatId:', selectedChatId.value)
+    
+    if (!nextMessageLink.value || isLoadingOlder.value || !selectedChatId.value) {
+      console.log('Exiting early due to conditions')
+      return
+    }
 
     isLoadingOlder.value = true
     error.value = ''
@@ -103,11 +111,12 @@ export const useMessagesStore = defineStore('messages', () => {
       console.log('Older messages result:', result)
       
       if (result.messages) {
-        // Prepend older messages to the beginning of the array
+        // Append older messages to the end of the array (so they appear at the bottom)
         const currentMessages = messagesByChatId.value[selectedChatId.value] || []
-        messagesByChatId.value[selectedChatId.value] = [...result.messages, ...currentMessages]
+        messagesByChatId.value[selectedChatId.value] = [...currentMessages, ...result.messages]
         nextMessageLink.value = result.nextLink
         hasOlderMessages.value = !!result.nextLink
+        console.log('Successfully loaded older messages, new count:', messagesByChatId.value[selectedChatId.value].length)
       }
     } catch (err) {
       console.error('Failed to load older messages:', err)
@@ -140,6 +149,7 @@ export const useMessagesStore = defineStore('messages', () => {
     isLoading,
     isLoadingOlder,
     hasOlderMessages,
+    nextMessageLink,
     error,
     // Getters
     currentMessages,
