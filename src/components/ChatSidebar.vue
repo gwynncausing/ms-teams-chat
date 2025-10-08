@@ -7,13 +7,6 @@
       </button>
     </div>
     
-    <!-- Debug info -->
-    <div style="padding: 10px; background: #f0f0f0; font-size: 12px;">
-      Chats count: {{ chats.length }}<br>
-      Loading: {{ isLoading }}<br>
-      UserProfile: {{ userProfile?.displayName || 'None' }}
-    </div>
-    
     <div class="chats-list">
       <div 
         v-for="chat in chats" 
