@@ -1,0 +1,21 @@
+{
+  "name": "ms-teams-chat-app",
+  "version": "1.0.0",
+  "description": "Vue 3 app for MS Teams messaging API",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@azure/msal-browser": "^3.5.0",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "axios": "^1.5.0",
+    "pinia": "^3.0.3",
+    "vue": "^3.3.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.4.0",
+    "vite": "^4.4.9"
+  }
+}
